@@ -2,7 +2,12 @@
   --red: #e5191c;
   --black: #0f0f0f;
   --paper: #fdfdfd;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
 }
 
 * {
@@ -21,12 +26,15 @@ body {
   padding: 24px 20px 60px;
 }
 
-.app__header h1 {
-  margin: 0 0 4px;
-  font-size: 28px;
-  letter-spacing: -0.5px;
-  color: var(--red);
-  text-transform: uppercase;
+.app__title {
+  margin: 0 0 8px;
+  line-height: 0;
+}
+
+.app__title img {
+  display: block;
+  width: min(560px, 100%);
+  height: auto;
 }
 
 .app__header p {
@@ -75,7 +83,11 @@ body {
     linear-gradient(45deg, transparent 75%, #d8d8d8 75%),
     linear-gradient(-45deg, transparent 75%, #d8d8d8 75%);
   background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
   overflow: auto;
 }
 
@@ -167,7 +179,7 @@ select {
   align-items: center;
 }
 
-.color-row input[type='color'] {
+.color-row input[type="color"] {
   width: 40px;
   height: 34px;
   padding: 0;
@@ -201,10 +213,18 @@ select {
   cursor: not-allowed;
 }
 
-.btn--primary {
+.btn--reroll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
   background: var(--red);
   border-color: var(--red);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+}
+
+.btn--reroll img {
+  display: block;
+  height: 26px;
+  width: auto;
+  max-width: 100%;
 }
