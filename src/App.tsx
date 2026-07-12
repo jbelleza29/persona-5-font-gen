@@ -1,16 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import Controls, { ControlsState } from './components/Controls';
-import SvgPreview from './components/SvgPreview';
-import { generateP5Svg, EmptyTextError, DEFAULTS } from './p5svg';
-import { CanvasMetricsProvider } from './p5svg/metrics';
-import { loadEmbeddedFont, EmbeddedFont } from './p5svg/fontEmbed';
-import { downloadSvg, downloadPng, copyPng } from './export';
+import { useEffect, useMemo, useRef, useState } from "react";
+import Controls, { ControlsState } from "./components/Controls";
+import SvgPreview from "./components/SvgPreview";
+import { generateP5Svg, EmptyTextError, DEFAULTS } from "./p5svg";
+import { CanvasMetricsProvider } from "./p5svg/metrics";
+import { loadEmbeddedFont, EmbeddedFont } from "./p5svg/fontEmbed";
+import { downloadSvg, downloadPng, copyPng } from "./export";
+import titleSvg from "./assets/persona5.svg";
 
 // Prototype: mix three families across the letters.
 const FONTS = [
-  { family: 'P5Times', url: '/fonts/Tinos-Bold.woff2' }, // Times New Roman
-  { family: 'P5Heavy', url: '/fonts/ArchivoBlack-Regular.woff2' }, // heavy slot (was Bevan/Cooper stand-in)
-  { family: 'P5Avant', url: '/fonts/Jost-Bold.woff2' }, // ITC Avant Garde Gothic
+  { family: "P5Times", url: "/fonts/Tinos-Bold.woff2" }, // Times New Roman
+  { family: "P5Heavy", url: "/fonts/ArchivoBlack-Regular.woff2" }, // heavy slot (was Bevan/Cooper stand-in)
+  { family: "P5Avant", url: "/fonts/Jost-Bold.woff2" }, // ITC Avant Garde Gothic
 ];
 const FONT_FAMILIES = FONTS.map((f) => f.family);
 
@@ -20,10 +21,10 @@ function randomSeed(): number {
 
 export default function App() {
   const [state, setState] = useState<ControlsState>({
-    text: 'TAKE YOUR HEART',
+    text: "TAKE YOUR HEART",
     fontSize: 64,
     fillEnabled: false,
-    fillColor: '#e5191c',
+    fillColor: "#e5191c",
     burst: false,
     outline: false,
     pngScale: 2,
@@ -38,11 +39,15 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const fonts = await Promise.all(FONTS.map((f) => loadEmbeddedFont(f.url, f.family)));
-      if (typeof FontFace !== 'undefined') {
+      const fonts = await Promise.all(
+        FONTS.map((f) => loadEmbeddedFont(f.url, f.family)),
+      );
+      if (typeof FontFace !== "undefined") {
         await Promise.all(
           fonts.map(async (font) => {
-            const face = new FontFace(font.family, `url(${font.dataUrl})`, { weight: '700' });
+            const face = new FontFace(font.family, `url(${font.dataUrl})`, {
+              weight: "700",
+            });
             await face.load();
             document.fonts.add(face);
           }),
@@ -63,7 +68,7 @@ export default function App() {
     if (!ready || !metricsRef.current || !fontsRef.current.length) return null;
     if (!state.text.trim()) return null;
     try {
-      const fontFaceCss = fontsRef.current.map((f) => f.fontFaceCss).join('');
+      const fontFaceCss = fontsRef.current.map((f) => f.fontFaceCss).join("");
       return generateP5Svg(
         state.text,
         {
@@ -94,7 +99,10 @@ export default function App() {
     state.outline,
   ]);
 
-  const onChange = <K extends keyof ControlsState>(key: K, value: ControlsState[K]) => {
+  const onChange = <K extends keyof ControlsState>(
+    key: K,
+    value: ControlsState[K],
+  ) => {
     setState((s) => ({ ...s, [key]: value }));
   };
 
@@ -102,7 +110,10 @@ export default function App() {
     width: result!.width,
     height: result!.height,
     scale: state.pngScale,
-    fonts: fontsRef.current.map((f) => ({ family: f.family, dataUrl: f.dataUrl })),
+    fonts: fontsRef.current.map((f) => ({
+      family: f.family,
+      dataUrl: f.dataUrl,
+    })),
   });
 
   const runExport = async (fn: () => void | Promise<void>) => {
@@ -117,13 +128,18 @@ export default function App() {
     }
   };
 
-  const fileBase = state.text.trim().slice(0, 24) || 'persona5';
+  const fileBase = state.text.trim().slice(0, 24) || "persona5";
 
   return (
     <div className="app">
       <header className="app__header">
-        <h1>Persona 5 Text Generator</h1>
-        <p>SVG calling-card text. Transparent by default — add a background or outline if you want.</p>
+        <h1 className="app__title">
+          <img src={titleSvg} alt="Persona 5 Text Generator" />
+        </h1>
+        <p>
+          SVG calling-card text. Transparent by default — add a background or
+          outline if you want.
+        </p>
       </header>
 
       <main className="app__main">
@@ -136,8 +152,13 @@ export default function App() {
           onChange={onChange}
           onReroll={() => setSeed(randomSeed())}
           onDownloadSvg={() => result && downloadSvg(result.svg, fileBase)}
-          onDownloadPng={() => result && runExport(() => downloadPng(result.svg, fileBase, rasterOpts()))}
-          onCopyPng={() => result && runExport(() => copyPng(result.svg, rasterOpts()))}
+          onDownloadPng={() =>
+            result &&
+            runExport(() => downloadPng(result.svg, fileBase, rasterOpts()))
+          }
+          onCopyPng={() =>
+            result && runExport(() => copyPng(result.svg, rasterOpts()))
+          }
         />
       </main>
 
